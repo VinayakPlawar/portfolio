@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "JetBrains Mono", ui-monospace, monospace;
+  --font-body: "Inter", system-ui, sans-serif;
+  --color-canvas: oklch(0.12 0.005 60);
+  --color-panel: oklch(0.16 0.006 60);
+  --color-line: oklch(0.3 0.01 60);
+  --color-ink: oklch(0.93 0.015 85);
+  --color-muted: oklch(0.72 0.015 80);
+  --color-accent: oklch(0.72 0.19 48);
+}
+
+html { scroll-behavior: smooth; }
+html, body { @apply bg-(--color-canvas) text-(--color-ink) font-body antialiased; }
+*, *::before, *::after { box-sizing: border-box; }
+section[id] { scroll-margin-top: 4rem; }
+::selection { background: var(--color-accent); color: var(--color-canvas); }
+body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+
+.panel { position: relative; background: oklch(0.14 0.006 60 / .72); backdrop-filter: blur(10px); border: 1px solid var(--color-line); transition: border-color .3s, box-shadow .3s; }
+.panel::before { content: ""; position: absolute; top: -1px; left: -1px; width: 16px; height: 16px; border-top: 2px solid var(--color-accent); border-left: 2px solid var(--color-accent); transition: width .3s, height .3s; }
+.panel::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), oklch(0.72 0.19 48 / .16), transparent 60%); }
+.panel:hover { border-color: oklch(0.72 0.19 48 / .7); box-shadow: 0 0 40px oklch(0.72 0.19 48 / .12); }
+.panel:hover::before { width: 34px; height: 34px; }
+.panel:hover::after { opacity: 1; }
+
+.outline { color: transparent; -webkit-text-stroke: 1px var(--color-ink); }
+.outline-acc { color: transparent; -webkit-text-stroke: 1.5px var(--color-accent); }
+
+.glitch { position: relative; display: inline-block; }
+.glitch::before, .glitch::after { content: attr(data-text); position: absolute; inset: 0; pointer-events: none; }
+.glitch::before { color: var(--color-accent); animation: gl1 5s infinite steps(1); }
+.glitch::after { color: oklch(0.85 0.1 200); animation: gl2 5s infinite steps(1); mix-blend-mode: screen; }
+.outline.glitch::before, .outline.glitch::after { -webkit-text-stroke: 0; }
+@keyframes gl1 { 0%, 92%, 100% { clip-path: inset(0 0 100% 0); transform: none; } 93% { clip-path: inset(20% 0 55% 0); transform: translate(-6px, 0); } 95% { clip-path: inset(62% 0 8% 0); transform: translate(5px, 0); } 97% { clip-path: inset(40% 0 40% 0); transform: translate(-3px, 0); } }
+@keyframes gl2 { 0%, 93%, 100% { clip-path: inset(0 0 100% 0); transform: none; } 94% { clip-path: inset(55% 0 20% 0); transform: translate(6px, 0); } 96% { clip-path: inset(10% 0 70% 0); transform: translate(-5px, 0); } }
+
+.caret { display: inline-block; width: .55ch; height: 1em; background: var(--color-accent); margin-left: 3px; vertical-align: -0.12em; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+.reveal.in { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 38s linear infinite; }
+.marquee-wrap:hover .marquee { animation-play-state: paused; }
+@keyframes scanline { from { transform: translateY(-10vh); } to { transform: translateY(100vh); } }
+
+@media (pointer: fine) { .has-cursor, .has-cursor a, .has-cursor button { cursor: none; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal.in { animation: none; }
+  .caret, .glitch::before, .glitch::after, .marquee { animation: none; }
+}
+[data-hot="1"] > div { transform: scale(1.8); background: oklch(0.72 0.19 48 / .15); }
+
+.radar-sweep { transform-origin: 50px 50px; animation: spin 4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.radar-blip { animation: blip 4s ease-in-out infinite; }
+@keyframes blip { 0%, 100% { opacity: .25; } 10% { opacity: 1; } 50% { opacity: .5; } }
+.radar-ping { transform-box: fill-box; transform-origin: center; animation: ping 4s ease-out infinite; }
+@keyframes ping { 0% { transform: scale(1); opacity: .9; } 40%, 100% { transform: scale(4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .radar-sweep, .radar-blip, .radar-ping { animation: none; } }
