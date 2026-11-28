@@ -1,0 +1,10 @@
+{
+  "name": "Vinayak Pawar | Cybersecurity Portfolio",
+  "short_name": "Vinayak Pawar | Cybersecurity Portfolio",
+  "description": "Cybersecurity portfolio",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d0c0b",
+  "theme_color": "#0d0c0b",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
