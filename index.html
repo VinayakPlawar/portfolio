@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      Fill the {{TOKENS}} (the compliance gate fails on any left over):
+        TITLE        — product name + one-line hook, ≤60 chars
+        DESCRIPTION  — ≤155 chars
+        CANONICAL    — public origin, no trailing slash (from get-public-url.py)
+        THEME_COLOR  — hex matching --color-canvas in src/index.css
+      Sites: also drop public/og-image.jpg (1200x630). Apps: og-image optional.
+    -->
+    <title>Vinayak Pawar | Cybersecurity Portfolio</title>
+    <meta name="description" content="Cybersecurity undergraduate focused on web application penetration testing, VAPT, digital forensics and ML-based threat detection." />
+    <meta name="theme-color" content="#0d0c0b" />
+    <link rel="canonical" href="https://cinematic-mind-hero.app.orvisai.com/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Vinayak Pawar | Cybersecurity Portfolio" />
+    <meta property="og:description" content="Cybersecurity undergraduate focused on web application penetration testing, VAPT, digital forensics and ML-based threat detection." />
+    <meta property="og:url" content="https://cinematic-mind-hero.app.orvisai.com/" />
+    <meta property="og:image" content="https://cinematic-mind-hero.app.orvisai.com/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Vinayak Pawar | Cybersecurity Portfolio" />
+    <meta name="twitter:description" content="Cybersecurity undergraduate focused on web application penetration testing, VAPT, digital forensics and ML-based threat detection." />
+    <meta name="twitter:image" content="https://cinematic-mind-hero.app.orvisai.com/og-image.jpg" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+      <link rel="preconnect" href="https://fonts.bunny.net" />
+    <link href="https://fonts.bunny.net/css?family=jetbrains-mono:400,500,700|inter:400,500,600&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Vinayak Pawar","jobTitle":"Cybersecurity Undergraduate","address":"Navi Mumbai, Maharashtra, India","sameAs":["https://www.linkedin.com/in/vinayak-pawar-7412b5386/","https://github.com/VinayakPlawar","https://tryhackme.com/p/VinayakPawar","https://medium.com/@vinayakpawar2518"]}</script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
